@@ -5,7 +5,7 @@ import { LogoutProvider } from "@/context/LogoutContext";
 import Head from "next/head";
 
 
-console.log("Env: Test");
+console.log("Env: webviewtestnext");
 export default function App({ Component, pageProps }) {
 
   return (
