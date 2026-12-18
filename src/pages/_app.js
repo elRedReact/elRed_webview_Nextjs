@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { LogoutProvider } from "@/context/LogoutContext";
 import Head from "next/head";
+import DownloadAppOverlay from "@/component/DownloadAppOverlay/DownloadAppOverlay";
 
 
 console.log("Env: webviewtestnext");
@@ -15,6 +16,7 @@ export default function App({ Component, pageProps }) {
       </Head>
       <LogoutProvider>
         <Component {...pageProps} />
+        <DownloadAppOverlay />
       </LogoutProvider>
     </>
   );

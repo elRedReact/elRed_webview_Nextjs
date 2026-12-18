@@ -1,0 +1,112 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 19px;
+  background: #ff2130;
+}
+
+.card {
+  width: 100%;
+  max-width: 340px;
+  padding: 30px 22px 22px;
+  border-radius: 16px;
+  text-align: center;
+  color: #0d0d0d;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.logo {
+  height: 26px;
+  width: auto;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #525252;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.storeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #000;
+  border: 1px solid #000;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.storeBtn:hover {
+  color: #fff;
+  background: #242426;
+}
+
+.storeBtn:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.appleIcon {
+  width: 18px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.btnText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+  min-width: 80px;
+}
+
+.btnText small {
+  font-size: 8px;
+  opacity: 0.85;
+}
+
+.btnText strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+:global(.in-app) .backdrop {
+  display: none;
+}

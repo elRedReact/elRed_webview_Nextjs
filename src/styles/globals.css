@@ -17,6 +17,11 @@ body {
   /* overflow-x: hidden; */
 }
 
+/* DownloadAppOverlay covers the page outside the native app: lock scroll there. */
+html:not(.in-app) body {
+  overflow: hidden;
+}
+
 a {
   color: inherit;
   text-decoration: none;
