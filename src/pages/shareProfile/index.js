@@ -155,20 +155,27 @@ export async function getServerSideProps({ res, query }) {
       url += `webviewGetNetworkScreenshot?networkCode=${networkCode}`;
   }
 
-  const response = await fetch( url,
-    {
-      cache: "no-cache",
-      method: userCode ? "POST" : "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-         appDefaultHeader:  Math.random() > 0.5 ? appHeaderKey1: appHeaderKey2,
-      },
-    }
-  );
-
-  const data = await response.json();
-  const result = data?.result && data?.result?.length && data?.result[0];
+  // The API only feeds the share-preview meta tags. If it is slow or down,
+  // render the page without them instead of hitting Vercel's 10s function limit.
+  let result = null;
+  try {
+    const response = await fetch( url,
+      {
+        cache: "no-cache",
+        method: userCode ? "POST" : "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+           appDefaultHeader:  Math.random() > 0.5 ? appHeaderKey1: appHeaderKey2,
+        },
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    const data = await response.json();
+    result = (data?.result && data?.result?.length && data?.result[0]) || null;
+  } catch (error) {
+    console.error("shareProfile preview fetch failed:", url, error?.name, error?.message);
+  }
 
   return {
     props: { data: result, userCode: userCode, networkCode: networkCode }, // will be passed to the page component as props
