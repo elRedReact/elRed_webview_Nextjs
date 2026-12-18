@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logo from "../../../public/logo.svg";
+import logo from "../../../public/prive-logo.svg";
 import playstore from "../../../public/playstore.svg";
 import styles from "./downloadAppOverlay.module.css";
 
@@ -18,12 +18,12 @@ export default function DownloadAppOverlay() {
       aria-labelledby="download-app-title"
     >
       <div className={styles.card}>
-        <Image src={logo} alt="elRed" className={styles.logo} priority />
+        <Image src={logo} alt="Prive" className={styles.logo} priority />
         <h2 id="download-app-title" className={styles.title}>
           Download the App
         </h2>
         <p className={styles.subtitle}>
-          Get the full elRed experience. Available on iOS and Android.
+          Get the full Prive experience. Available on iOS and Android.
         </p>
 
         <div className={styles.buttons}>
